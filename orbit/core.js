@@ -163,6 +163,15 @@
       lastPulseAt = 0;
       pulseArmed = true;
       noiseFloor = 0.008;
+      pitchFrameCounter = 0;
+      live.rms = 0;
+      live.loudness = 0;
+      live.pitch = null;
+      live.cadence = 0;
+      live.variation = 0;
+      live.voiced = false;
+      live.pause = 0;
+      live.voiceRatio = 0;
       currentSummary = null;
       recordedBlob = null;
       recordedChunks = [];
