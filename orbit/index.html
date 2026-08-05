@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light" />
+  <title>Orbit — Live Voice Pattern Mirror</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark"></span> Orbit</div>
+      <div class="privacy-pill"><span class="privacy-dot"></span> Audio stays in this tab</div>
+    </div>
+
+    <header class="hero">
+      <h1>See the shape of your voice.</h1>
+      <p class="lead">
+        Orbit listens to pitch, loudness, cadence, pauses, and vocal variation while you speak.
+        It builds a baseline from your saved sessions and shows changes without pretending to diagnose your emotions.
+      </p>
+      <div class="notice">
+        This is a communication-pattern tool, not a medical or lie-detection tool. Results depend on your microphone,
+        room noise, distance from the phone, and speaking style.
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <section>
+        <article class="card visual-card">
+          <div id="canvasWrap" class="canvas-wrap">
+            <canvas id="orbitCanvas" aria-label="Live liquid voice visualization"></canvas>
+            <div class="center-readout">
+              <div class="center-readout-inner">
+                <div id="stateLabel" class="state-label">Ready</div>
+                <div id="mainNumber" class="main-number">Orbit</div>
+                <div id="mainUnit" class="main-unit">Tap start and allow microphone access</div>
+              </div>
+            </div>
+            <div class="visual-caption">
+              <div class="legend">
+                <span>size = loudness</span>
+                <span>height = pitch</span>
+                <span>motion = cadence</span>
+              </div>
+              <div id="liveStatus">microphone off</div>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="button-row">
+              <button id="startBtn" class="btn primary" type="button">Start live session</button>
+              <button id="stopBtn" class="btn stop hidden" type="button">Stop and analyze</button>
+              <button id="downloadAudioBtn" class="btn secondary hidden" type="button">Download audio</button>
+              <div id="timer" class="timer">00:00</div>
+            </div>
+            <p id="permissionMessage" class="permission-message">
+              Orbit only requests microphone access after you press Start.
+            </p>
+          </div>
+        </article>
+
+        <article id="summaryCard" class="card summary-card">
+          <div class="section-head">
+            <div>
+              <h2>Session summary</h2>
+              <p>Measured against your own saved baseline when enough sessions exist.</p>
+            </div>
+          </div>
+          <div id="summaryGrid" class="summary-grid"></div>
+          <div id="summaryCopy" class="summary-copy"></div>
+          <div class="button-row" style="padding:0 17px 17px">
+            <button id="copySummaryBtn" class="btn secondary" type="button">Copy summary</button>
+            <button id="downloadDataBtn" class="btn secondary" type="button">Download session data</button>
+          </div>
+        </article>
+      </section>
+
+      <aside class="side">
+        <article class="card">
+          <div class="section-head">
+            <div>
+              <h2>Live measurements</h2>
+              <p>Observable audio patterns, smoothed for readability.</p>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-label">Pitch</div>
+              <div id="pitchValue" class="metric-value">—</div>
+              <div id="pitchNote" class="metric-note">waiting for voice</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Loudness</div>
+              <div id="loudnessValue" class="metric-value">—</div>
+              <div class="metric-note">relative level</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Cadence</div>
+              <div id="cadenceValue" class="metric-value">—</div>
+              <div class="metric-note">voice pulses/min</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Current pause</div>
+              <div id="pauseValue" class="metric-value">0.0s</div>
+              <div class="metric-note">since last voiced sound</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Pitch range</div>
+              <div id="rangeValue" class="metric-value">—</div>
+              <div class="metric-note">recent variation</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Voice time</div>
+              <div id="voiceTimeValue" class="metric-value">0%</div>
+              <div class="metric-note">share of session</div>
+            </div>
+          </div>
+
+          <div class="section-head" style="padding-top:0">
+            <div>
+              <h2>Compared with baseline</h2>
+              <p id="comparisonHelp">Complete three usable sessions to establish a baseline.</p>
+            </div>
+          </div>
+          <div class="comparison">
+            <div class="compare-row">
+              <div class="compare-name">Pitch</div>
+              <div class="bar"><div id="pitchBar" class="bar-fill"></div></div>
+              <div id="pitchCompare" class="compare-text">—</div>
+            </div>
+            <div class="compare-row">
+              <div class="compare-name">Loudness</div>
+              <div class="bar"><div id="loudnessBar" class="bar-fill"></div></div>
+              <div id="loudnessCompare" class="compare-text">—</div>
+            </div>
+            <div class="compare-row">
+              <div class="compare-name">Cadence</div>
+              <div class="bar"><div id="cadenceBar" class="bar-fill"></div></div>
+              <div id="cadenceCompare" class="compare-text">—</div>
+            </div>
+            <div class="compare-row">
+              <div class="compare-name">Variation</div>
+              <div class="bar"><div id="variationBar" class="bar-fill"></div></div>
+              <div id="variationCompare" class="compare-text">—</div>
+            </div>
+          </div>
+          <div id="baselineBox" class="baseline-box">
+            <strong>No baseline yet.</strong> Orbit will use the median of your recent usable sessions.
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <div>
+              <h2>Baseline settings</h2>
+              <p>Saved only in this browser on this device.</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="setting">
+              <div>
+                <div class="setting-title">Add sessions to baseline</div>
+                <div class="setting-note">When on, usable sessions help Orbit learn your usual range.</div>
+              </div>
+              <button id="baselineToggle" class="switch on" type="button" role="switch" aria-checked="true" aria-label="Add sessions to baseline"></button>
+            </div>
+            <div class="setting">
+              <div>
+                <div class="setting-title">Reduced animation</div>
+                <div class="setting-note">Keeps the live response but reduces liquid motion.</div>
+              </div>
+              <button id="motionToggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Reduced animation"></button>
+            </div>
+            <div class="setting">
+              <div>
+                <div class="setting-title">Reset local data</div>
+                <div class="setting-note">Deletes session summaries and the learned baseline.</div>
+              </div>
+              <button id="resetBtn" class="danger-link" type="button">Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <div>
+              <h2>Recent sessions</h2>
+              <p id="historyCount">0 saved</p>
+            </div>
+          </div>
+          <div id="historyList" class="history-list">
+            <div class="history-empty">Your completed sessions will appear here.</div>
+          </div>
+        </article>
+      </aside>
+    </div>
+
+    <p class="footer">
+      Orbit analyzes the microphone stream in your browser. Session summaries remain in local storage until you delete them.
+      Audio is not saved after the tab closes unless you download it.
+    </p>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="engine.js"></script>
+  <script src="session.js"></script>
+</body>
+</html>
