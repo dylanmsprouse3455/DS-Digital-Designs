@@ -326,8 +326,8 @@
           recorder.addEventListener("dataavailable", (event) => {
             if (event.data && event.data.size) recordedChunks.push(event.data);
           });
-          recorder.addEventListener("stop", () => {
-            const type = recorder.mimeType || recordedChunks[0]?.type || "audio/webm";
+          recorder.addEventListener("stop", (event) => {
+            const type = event.currentTarget?.mimeType || recordedChunks[0]?.type || "audio/webm";
             recordedBlob = new Blob(recordedChunks, { type });
             if (recordedBlob.size) downloadAudioBtn.classList.remove("hidden");
           });
@@ -350,6 +350,13 @@
         requestAnimationFrame(analyzeFrame);
       } catch (error) {
         console.error(error);
+        if (stream) stream.getTracks().forEach((track) => track.stop());
+        if (audioContext && audioContext.state !== "closed") await audioContext.close();
+        stream = null;
+        audioContext = null;
+        analyser = null;
+        sourceNode = null;
+        recorder = null;
         startBtn.disabled = false;
         permissionMessage.textContent =
           error?.name === "NotAllowedError"
