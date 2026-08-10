@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8fafc" />
+  <title>Title & Escrow Training Tool | DS Digital Designs</title>
+  <style>
+    :root{
+      --bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+      --blue:#2563eb;--blue2:#eff6ff;--green:#15803d;--green2:#f0fdf4;
+      --amber:#b45309;--amber2:#fffbeb;--shadow:0 10px 30px rgba(15,23,42,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+    button,input,textarea{font:inherit}
+    .app{max-width:1100px;margin:auto;padding:18px 14px 90px}
+    .topbar{position:sticky;top:0;z-index:20;margin:-18px -14px 18px;padding:14px;background:rgba(248,250,252,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:auto}
+    .brand strong{font-size:.95rem}.brand span{font-size:.78rem;color:var(--muted)}
+    .hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:24px;padding:25px;box-shadow:var(--shadow);margin-bottom:16px}
+    .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:800;opacity:.72;margin-bottom:6px}
+    h1{font-size:clamp(1.9rem,7vw,3.4rem);line-height:1.02;margin:0 0 10px;letter-spacing:-.04em}
+    .hero p{margin:0;color:#dbeafe;max-width:780px}.role{margin-top:18px;display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:8px 11px;border-radius:999px;font-size:.84rem}
+    .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+    .stat b{display:block;font-size:1.12rem}.stat small{color:var(--muted)}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+    .tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:750;cursor:pointer}
+    .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .panel{display:none}.panel.active{display:block}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 5px 20px rgba(15,23,42,.04);margin:12px 0}
+    .card h2,.card h3{margin-top:0;letter-spacing:-.02em}.card h2{font-size:1.35rem}.card h3{font-size:1.04rem;margin-bottom:8px}
+    .muted{color:var(--muted)}
+    .timeline{position:relative;margin:18px 0}.timeline:before{content:"";position:absolute;left:19px;top:18px;bottom:18px;width:2px;background:var(--line)}
+    .step{display:grid;grid-template-columns:40px 1fr;gap:12px;position:relative;margin:0 0 14px}.num{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;z-index:1}.stepbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.stepbox h3{margin:0 0 7px}.stepbox ul{margin:0;padding-left:19px}.stepbox li{margin:5px 0}
+    .concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.concept{padding:16px;border-radius:16px;border:1px solid var(--line);background:#fff}.concept .tag{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+    .flow{display:flex;align-items:center;gap:8px;overflow:auto;padding:8px 0}.flow span{min-width:max-content;background:#fff;border:1px solid var(--line);padding:10px 12px;border-radius:12px;font-weight:700}.flow i{font-style:normal;color:var(--muted)}
+    .checkgroup{margin:14px 0}.checkgroup-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.checkgroup-title h3{margin:0}.progress{font-size:.77rem;color:var(--muted)}
+    .check{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:7px 0;cursor:pointer}.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--green)}.check.done span{text-decoration:line-through;color:var(--muted)}
+    .callout{border-radius:15px;padding:14px;margin:10px 0}.blue{background:var(--blue2);border:1px solid #bfdbfe}.green{background:var(--green2);border:1px solid #bbf7d0}.amber{background:var(--amber2);border:1px solid #fde68a}
+    .glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.term{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.term b{display:block;margin-bottom:4px}.term p{margin:0;color:var(--muted)}
+    .search{display:flex;gap:8px;position:sticky;top:69px;z-index:10;background:var(--bg);padding:8px 0}.search input{flex:1;border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fff;outline:none}.search input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #dbeafe}
+    textarea{width:100%;min-height:240px;border:1px solid var(--line);border-radius:14px;padding:14px;resize:vertical;outline:none;background:#fff}.savebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}.btn{border:0;border-radius:12px;background:var(--ink);color:#fff;padding:10px 13px;font-weight:800;cursor:pointer}.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .source-note{font-size:.82rem;color:var(--muted);margin-top:14px}
+    .hidden{display:none!important}
+    @media(max-width:760px){.quick{grid-template-columns:1fr 1fr}.concept-grid,.glossary{grid-template-columns:1fr}.hero{padding:21px}.app{padding-inline:12px}.topbar{margin-inline:-12px}.card{padding:15px}.brand span{display:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar"><div class="brand"><strong>DS Digital Designs</strong><span>Personal Title & Escrow Training Tool</span></div></div>
+
+  <section class="hero">
+    <div class="eyebrow">Learning Workspace</div>
+    <h1>Title, Escrow & Post-Closing</h1>
+    <p>A working study tool built from your training documents. Check items off, review the transaction from start to finish, search terms, and keep your own notes while you learn.</p>
+    <div class="role">Role focus: <strong>Post-Closer</strong></div>
+  </section>
+
+  <div class="quick">
+    <div class="stat"><b>4 stages</b><small>Opening → Post-Closing</small></div>
+    <div class="stat"><b>5 courses</b><small>Training sequence</small></div>
+    <div class="stat"><b>Tue 8 AM</b><small>Weekly meeting</small></div>
+    <div class="stat"><b>15th + last</b><small>Pay schedule</small></div>
+  </div>
+
+  <nav class="tabs" aria-label="Study sections">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="timeline">Closing Timeline</button>
+    <button class="tab" data-tab="checklist">Skills Checklist</button>
+    <button class="tab" data-tab="postclose">Post-Closing Focus</button>
+    <button class="tab" data-tab="glossary">Glossary</button>
+    <button class="tab" data-tab="notes">My Notes</button>
+  </nav>
+
+  <main>
+    <section id="overview" class="panel active">
+      <div class="card">
+        <h2>The transaction in one line</h2>
+        <div class="flow"><span>Contract</span><i>→</i><span>Title Search</span><i>→</i><span>Pre-Closing</span><i>→</i><span>Closing</span><i>→</i><span>Funding</span><i>→</i><span>Recording</span><i>→</i><span>Post-Closing</span><i>→</i><span>Final Policies/File</span></div>
+        <div class="callout blue"><strong>Your mental model:</strong> Before closing asks, “Can this deal happen correctly?” Closing executes it. Post-closing asks, “Did everything land where it was supposed to land?”</div>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept"><div class="tag">Title</div><h3>Who legally owns it?</h3><p class="muted">The legal ownership rights in real property and the history/conditions attached to those rights.</p></div>
+        <div class="concept"><div class="tag">Escrow</div><h3>Neutral control</h3><p class="muted">Money and documents are held and handled according to agreed instructions until closing conditions are satisfied.</p></div>
+        <div class="concept"><div class="tag">Settlement</div><h3>Putting the deal together</h3><p class="muted">Coordinating documents, money, payoffs, fees, signing, funding and recording so ownership can transfer.</p></div>
+      </div>
+
+      <div class="card">
+        <h2>Your training order</h2>
+        <ol>
+          <li><strong>Pre-Closing Prep</strong> — learn how the file gets built and cleared.</li>
+          <li><strong>Closing</strong> — learn how documents, figures, signing and funding come together.</li>
+          <li><strong>Cram Session</strong> — connect the full transaction.</li>
+          <li><strong>Polishing Off Post-Closing</strong> — focus on what happens after signing.</li>
+          <li><strong>Live Training Workshop</strong> — apply the workflow in practice.</li>
+        </ol>
+        <div class="callout green"><strong>Software:</strong> unifiedtitle.qualia.io</div>
+      </div>
+    </section>
+
+    <section id="timeline" class="panel">
+      <div class="card"><h2>Closing Timeline</h2><p class="muted">Based on the Real Estate Closing Path “Closing Timeline” handout.</p></div>
+      <div class="timeline">
+        <div class="step"><div class="num">1</div><div class="stepbox"><h3>Order Opening</h3><ul><li>Purchase Agreement and/or Title Request received by closing office.</li><li>Open file in settlement office software.</li><li>Order title search, including lien searches and surveys if applicable.</li></ul></div></div>
+        <div class="step"><div class="num">2</div><div class="stepbox"><h3>Pre-Closing</h3><ul><li>Receive title search.</li><li>Prepare title commitment.</li><li>Send title package to lender: title commitment, CPL, preliminary CD, wiring instructions, E&amp;O.</li><li>Clear title: order payoffs, HOA letters, tax bills and liens.</li><li>Schedule closing.</li></ul></div></div>
+        <div class="step"><div class="num">3</div><div class="stepbox"><h3>Closing</h3><ul><li>Receive closing instructions.</li><li>Balance file.</li><li>Prepare final closing statement: CD, ALTA Settlement Statement or HUD as applicable.</li><li>Add final lender documents and/or settlement office documents to closing package.</li><li>Closing takes place.</li></ul></div></div>
+        <div class="step"><div class="num">4</div><div class="stepbox"><h3>Post-Closing</h3><ul><li>Satisfy lender funding requirements.</li><li>Receive and disburse funds.</li><li>Send package to lender.</li><li>Record documents.</li><li>Issue final policies.</li></ul></div></div>
+      </div>
+    </section>
+
+    <section id="checklist" class="panel">
+      <div class="card"><h2>Closing Skills Checklist</h2><p class="muted">Tap items as you become comfortable with them. Progress saves on this device.</p></div>
+      <div id="checklists"></div>
+      <button id="resetChecks" class="btn ghost">Reset checklist progress</button>
+    </section>
+
+    <section id="postclose" class="panel">
+      <div class="card">
+        <h2>Post-Closing: your main focus</h2>
+        <div class="callout amber"><strong>Core idea:</strong> The signing is over, but the file is not finished. Post-closing makes sure the executed package, funding, disbursement, recording and final file requirements are completed.</div>
+      </div>
+      <div class="card"><h3>1. Copy / scan the executed closing package</h3><p>Make sure the signed documents are preserved according to company and attorney procedure. “Executed” means the documents have actually been signed as required.</p></div>
+      <div class="card"><h3>2. Upload / return the lender package</h3><p>The lender may require specific signed documents back in a specific order, format or delivery method. Follow the lender’s instructions exactly.</p></div>
+      <div class="card"><h3>3. Handle disbursement delivery</h3><p>Mail or overnight checks when the transaction calls for physical disbursement rather than a wire or other method.</p></div>
+      <div class="card"><h3>4. Record the necessary documents</h3><p>E-record or send recordable documents to the proper recording office. This is where documents such as deeds and security instruments become part of the public land records.</p></div>
+      <div class="card"><h3>5. Respond to post-closing requests</h3><p>After closing, lenders, attorneys, agents or others may request corrected, missing, recorded or final documents. Track the request and make sure the file gets completed.</p></div>
+      <div class="card"><h3>6. Final policies</h3><p>The timeline handout places final policy issuance at the end of post-closing. This converts the earlier title commitment into the final title insurance policy once the required conditions are satisfied.</p></div>
+    </section>
+
+    <section id="glossary" class="panel">
+      <div class="search"><input id="termSearch" placeholder="Search title, escrow, CPL, CD, payoff…" autocomplete="off" /></div>
+      <div id="terms" class="glossary"></div>
+    </section>
+
+    <section id="notes" class="panel">
+      <div class="card">
+        <h2>My training notes</h2>
+        <p class="muted">Saved locally on this device. Use this for questions, things Lynn explains, Qualia steps, mistakes to avoid, or anything you want to remember.</p>
+        <textarea id="notesBox" placeholder="Example: When a lender asks for ___, check ___ first…"></textarea>
+        <div class="savebar"><small id="saveStatus" class="muted">Not saved yet</small><button id="saveNotes" class="btn">Save notes</button></div>
+      </div>
+    </section>
+  </main>
+
+  <p class="source-note">Training content on this page is organized from the Real Estate Closing Path closing timeline and closing skills checklist supplied for study. Company-specific procedures and attorney/lender instructions control when they differ from this study tool.</p>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+const panels=[...document.querySelectorAll('.panel')];
+tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(b=>b.classList.remove('active'));panels.forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));
+
+const groups={
+  'Pre-Closing':[
+    'Receive and review contract',
+    'Confirm contract info with agents (earnest money, closing date, etc.)',
+    'Follow up on missing contract items',
+    'Input contract info into software',
+    'Order title search',
+    'Send buyer and seller information sheets',
+    'Order mortgage payoffs, HOA and water information',
+    'Order other lien payoffs as required',
+    'Manage scheduling on closing calendar',
+    'Review title report and advise attorney of items requiring clearance',
+    'Other duties as assigned by attorney'
+  ],
+  'Closing':[
+    'Verify contract information',
+    'Verify information obtained by pre-closer',
+    'Obtain title request from lender',
+    'Prepare title package for lender (commitment, CPL, preliminary CD, E&O and wire instructions)',
+    'Confirm receipt of all contract items to be included on settlement statement (commission, pay-at-close, home warranty, termite, invoices, etc.)',
+    'Confirm property taxes and collect due/delinquent amounts; obtain payoff good-through date when needed',
+    'Input settlement agent fees, transfer/intangible taxes, recording fees, HOA fees and other invoices/fees',
+    'Verify accuracy of all numbers on settlement statement',
+    'Prepare firm documents including deeds, powers of attorney, affidavits and other required documents',
+    'Communicate with lender regarding closing timeline and balance with preliminary CD',
+    'Receive and prepare closing package for signing; verify names and lender-document information',
+    'Receive and post incoming funds (wires/checks from lender, borrowers, earnest money, seller funds if applicable)',
+    'Create ledger and set up disbursements',
+    'Forward funding documents to lender for authorization',
+    'Cut checks / order wires per instructions',
+    'Prepare owner’s and lender’s title policies',
+    'Other duties as assigned by attorney'
+  ],
+  'Post-Closing':[
+    'Copy/scan executed closing package per attorney procedure',
+    'Upload/return package to lender per instructions',
+    'Mail/overnight checks for disbursement',
+    'E-record or send necessary documents for recording',
+    'Respond to post-closing requests',
+    'Other duties as assigned by attorney'
+  ]
+};
+const checkRoot=document.getElementById('checklists');
+let saved=JSON.parse(localStorage.getItem('titleTrainingChecks')||'{}');
+function renderChecks(){
+  checkRoot.innerHTML='';
+  Object.entries(groups).forEach(([group,items])=>{
+    const wrap=document.createElement('div');wrap.className='card checkgroup';
+    const done=items.filter((_,i)=>saved[group+'-'+i]).length;
+    wrap.innerHTML=`<div class="checkgroup-title"><h3>${group}</h3><span class="progress">${done}/${items.length}</span></div>`;
+    items.forEach((item,i)=>{
+      const key=group+'-'+i;const label=document.createElement('label');label.className='check'+(saved[key]?' done':'');
+      label.innerHTML=`<input type="checkbox" ${saved[key]?'checked':''}><span>${item}</span>`;
+      label.querySelector('input').addEventListener('change',e=>{saved[key]=e.target.checked;localStorage.setItem('titleTrainingChecks',JSON.stringify(saved));renderChecks();});
+      wrap.appendChild(label);
+    });checkRoot.appendChild(wrap);
+  });
+}
+renderChecks();
+document.getElementById('resetChecks').addEventListener('click',()=>{if(confirm('Reset all checklist progress?')){saved={};localStorage.removeItem('titleTrainingChecks');renderChecks();}});
+
+const glossary=[
+  ['Title','The legal rights of ownership in real property.'],
+  ['Title Search','Research of public records and other sources to identify ownership, liens, encumbrances and matters affecting title.'],
+  ['Title Commitment','A pre-policy document describing the proposed title insurance coverage, requirements that must be satisfied, and exceptions.'],
+  ['Title Insurance','Insurance against covered losses arising from defects in or problems with title, subject to policy terms and exclusions.'],
+  ['Owner’s Policy','Title insurance protecting the insured owner’s covered ownership interest.'],
+  ['Lender’s Policy','Title insurance protecting the lender’s covered security interest, generally tied to the mortgage/loan.'],
+  ['Escrow','A neutral arrangement in which money and/or documents are held and handled according to instructions until stated conditions are met.'],
+  ['Settlement','The process of coordinating the documents, figures, funds, payoffs, signing and other requirements needed to complete a real-estate transaction.'],
+  ['Closing','The stage where final documents are executed and the transaction moves toward funding, disbursement and recording.'],
+  ['Post-Closing','Work after signing needed to complete lender, funding, disbursement, recording, document-return and policy requirements.'],
+  ['CPL','Closing Protection Letter. A document connected to certain title/settlement transactions that provides specified protections subject to its terms.'],
+  ['CD','Closing Disclosure. A standardized disclosure used in many consumer mortgage transactions showing final loan and closing costs.'],
+  ['ALTA Settlement Statement','A settlement statement format commonly used to itemize charges, credits and amounts due to/from the parties.'],
+  ['HUD','A legacy term/form associated with settlement statements; whether it applies depends on the transaction.'],
+  ['Payoff','The amount required to fully satisfy an existing debt or lien, often quoted through a stated good-through date.'],
+  ['Lien','A legal claim or charge against property, often securing payment of a debt or obligation.'],
+  ['HOA Letter','Information from a homeowners association that may show dues, assessments, balances, transfer fees or other requirements affecting closing.'],
+  ['E&O','Errors and Omissions insurance. Professional liability coverage.'],
+  ['Earnest Money','A buyer deposit made in connection with a purchase agreement, handled according to the contract and applicable rules.'],
+  ['Disbursement','The distribution of closing funds to the people or entities entitled to receive them.'],
+  ['Recording','Submitting eligible documents to the appropriate public recording office so they become part of the official land records.'],
+  ['Executed Document','A document that has been properly signed and completed as required.'],
+  ['Deed','A legal instrument used to transfer an interest in real property.'],
+  ['Power of Attorney','A document authorizing one person to act for another within the authority granted by the document.'],
+  ['Affidavit','A written statement of facts made under oath or affirmation.'],
+  ['Wire Instructions','Directions identifying where funds must be electronically transferred; these require strict verification because wire fraud is a major transaction risk.'],
+  ['Ledger','The transaction’s accounting record showing receipts, charges, credits and disbursements.']
+];
+const termsRoot=document.getElementById('terms');
+function renderTerms(q=''){const n=q.trim().toLowerCase();termsRoot.innerHTML='';glossary.filter(([t,d])=>(t+' '+d).toLowerCase().includes(n)).forEach(([t,d])=>{const el=document.createElement('div');el.className='term';el.innerHTML=`<b>${t}</b><p>${d}</p>`;termsRoot.appendChild(el);});}
+renderTerms();document.getElementById('termSearch').addEventListener('input',e=>renderTerms(e.target.value));
+const notes=document.getElementById('notesBox');notes.value=localStorage.getItem('titleTrainingNotes')||'';
+document.getElementById('saveNotes').addEventListener('click',()=>{localStorage.setItem('titleTrainingNotes',notes.value);document.getElementById('saveStatus').textContent='Saved '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});});
+</script>
+</body>
+</html>
