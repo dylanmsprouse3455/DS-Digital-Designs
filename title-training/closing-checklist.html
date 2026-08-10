@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2b48">
+<title>Closing Checklist</title>
+<style>
+:root{
+  --navy:#0b2b48;
+  --blue:#1b6c9f;
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --text:#1a2735;
+  --muted:#697789;
+  --line:#dfe6ed;
+  --green:#2f7d4f;
+  --soft:#edf4f8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+}
+header{
+  background:linear-gradient(135deg,#081f34,#124f7b);
+  color:#fff;
+  padding:28px 16px 24px;
+  border-bottom:4px solid #c79a42;
+}
+.header-inner{max-width:900px;margin:auto}
+.kicker{
+  text-transform:uppercase;
+  letter-spacing:.11em;
+  font-size:.75rem;
+  font-weight:800;
+  color:#cfe5f2;
+}
+h1{
+  margin:6px 0 8px;
+  font-size:clamp(2rem,7vw,3.2rem);
+  line-height:1.05;
+}
+header p{
+  margin:0;
+  max-width:720px;
+  color:#deebf3;
+}
+main{
+  max-width:900px;
+  margin:auto;
+  padding:16px 12px 60px;
+}
+.topbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:4px 0 16px;
+}
+button{
+  border:0;
+  border-radius:10px;
+  padding:11px 14px;
+  font-weight:800;
+  cursor:pointer;
+}
+.primary{background:var(--navy);color:#fff}
+.secondary{background:#e8eef3;color:var(--navy)}
+.progress-wrap{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:14px;
+}
+.progress-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  margin-bottom:8px;
+  font-weight:800;
+}
+.progress{
+  height:10px;
+  background:#e8edf1;
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress > div{
+  height:100%;
+  width:0%;
+  background:var(--green);
+  transition:width .2s ease;
+}
+
+.section-progress{
+  margin:8px 0 10px;
+}
+.section-progress-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  margin-bottom:6px;
+  color:var(--muted);
+  font-size:.86rem;
+  font-weight:800;
+}
+.section-progress .progress{
+  height:8px;
+}
+.section-progress-bar{
+  height:100%;
+  width:0%;
+  background:var(--green);
+  transition:width .2s ease;
+}
+.phase{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  margin:14px 0;
+  overflow:hidden;
+  box-shadow:0 5px 18px rgba(30,50,70,.05);
+}
+.phase-header{
+  background:var(--navy);
+  color:#fff;
+  padding:18px;
+}
+.phase-header h2{
+  margin:0;
+  font-size:1.55rem;
+}
+.phase-header p{
+  margin:4px 0 0;
+  color:#dceaf3;
+}
+.section{
+  padding:18px;
+  border-top:1px solid var(--line);
+}
+.section:first-of-type{border-top:0}
+.section h3{
+  margin:0 0 10px;
+  color:var(--navy);
+  font-size:1.05rem;
+}
+.checklist{
+  display:grid;
+  gap:2px;
+}
+.item{
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  padding:10px 6px;
+  border-bottom:1px solid #edf1f4;
+}
+.item:last-child{border-bottom:0}
+.item input{
+  margin-top:4px;
+  width:20px;
+  height:20px;
+  accent-color:var(--green);
+  flex:0 0 auto;
+}
+.item label{
+  cursor:pointer;
+  flex:1;
+}
+.item input:checked + label{
+  color:var(--muted);
+  text-decoration:line-through;
+}
+.note{
+  background:var(--soft);
+  border-left:4px solid var(--blue);
+  border-radius:10px;
+  padding:14px;
+  margin-top:16px;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:.82rem;
+  padding-top:12px;
+}
+@media(max-width:600px){
+  .section{padding:15px}
+  .phase-header{padding:16px}
+  .topbar button{flex:1 1 140px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="kicker">Unified Title Training Tool</div>
+    <h1>Pre-Closing & Post-Closing Checklist</h1>
+    <p>A clean working checklist for reviewing the major tasks that happen before closing and after closing.</p>
+  </div>
+</header>
+
+<main>
+  <div class="topbar">
+    <button class="primary" id="checkAll">Check All</button>
+    <button class="secondary" id="clearAll">Clear All</button>
+  </div>
+
+  <section class="phase">
+    <div class="phase-header">
+      <h2>Pre-Closing</h2>
+      <p>Gather → Verify → Clear → Prepare</p>
+    </div>
+
+    <div class="section">
+      <h3>File Setup</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="p1"><label for="p1">Receive and review Purchase Agreement / Contract</label></div>
+        <div class="item"><input type="checkbox" id="p2"><label for="p2">Confirm buyer information</label></div>
+        <div class="item"><input type="checkbox" id="p3"><label for="p3">Confirm seller information</label></div>
+        <div class="item"><input type="checkbox" id="p4"><label for="p4">Confirm agent / broker information</label></div>
+        <div class="item"><input type="checkbox" id="p5"><label for="p5">Verify sales price</label></div>
+        <div class="item"><input type="checkbox" id="p6"><label for="p6">Verify earnest money amount and who is holding it</label></div>
+        <div class="item"><input type="checkbox" id="p7"><label for="p7">Verify closing date</label></div>
+        <div class="item"><input type="checkbox" id="p8"><label for="p8">Verify seller contributions / credits</label></div>
+        <div class="item"><input type="checkbox" id="p9"><label for="p9">Review special stipulations</label></div>
+        <div class="item"><input type="checkbox" id="p10"><label for="p10">Review financing or cash terms</label></div>
+        <div class="item"><input type="checkbox" id="p11"><label for="p11">Check HOA information</label></div>
+        <div class="item"><input type="checkbox" id="p12"><label for="p12">Enter contract information into closing software</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Title</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="p13"><label for="p13">Order title search</label></div>
+        <div class="item"><input type="checkbox" id="p14"><label for="p14">Receive title search</label></div>
+        <div class="item"><input type="checkbox" id="p15"><label for="p15">Review title report / search</label></div>
+        <div class="item"><input type="checkbox" id="p16"><label for="p16">Send title issues to attorney as required</label></div>
+        <div class="item"><input type="checkbox" id="p17"><label for="p17">Confirm legal description</label></div>
+        <div class="item"><input type="checkbox" id="p18"><label for="p18">Identify mortgages, liens, judgments, taxes, or other title issues</label></div>
+        <div class="item"><input type="checkbox" id="p19"><label for="p19">Work toward clearing title</label></div>
+        <div class="item"><input type="checkbox" id="p20"><label for="p20">Prepare / obtain title commitment</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Buyer & Seller Information</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="p21"><label for="p21">Send buyer information sheet</label></div>
+        <div class="item"><input type="checkbox" id="p22"><label for="p22">Send seller information sheet</label></div>
+        <div class="item"><input type="checkbox" id="p23"><label for="p23">Obtain seller payoff authorization</label></div>
+        <div class="item"><input type="checkbox" id="p24"><label for="p24">Obtain seller SSN / information needed for 1099-S</label></div>
+        <div class="item"><input type="checkbox" id="p25"><label for="p25">Follow up on missing information</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Payoffs & Property Charges</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="p26"><label for="p26">Order mortgage payoff(s)</label></div>
+        <div class="item"><input type="checkbox" id="p27"><label for="p27">Verify payoff good-through date</label></div>
+        <div class="item"><input type="checkbox" id="p28"><label for="p28">Order other lien payoffs if needed</label></div>
+        <div class="item"><input type="checkbox" id="p29"><label for="p29">Check property tax status</label></div>
+        <div class="item"><input type="checkbox" id="p30"><label for="p30">Obtain delinquent tax payoff if applicable</label></div>
+        <div class="item"><input type="checkbox" id="p31"><label for="p31">Obtain HOA statement / letter</label></div>
+        <div class="item"><input type="checkbox" id="p32"><label for="p32">Verify HOA good-through date</label></div>
+        <div class="item"><input type="checkbox" id="p33"><label for="p33">Obtain water / utility information where applicable</label></div>
+        <div class="item"><input type="checkbox" id="p34"><label for="p34">Obtain termite, home warranty, repair, or other invoices required by contract</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Lender</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="p35"><label for="p35">Receive lender title request</label></div>
+        <div class="item"><input type="checkbox" id="p36"><label for="p36">Verify buyer vesting</label></div>
+        <div class="item"><input type="checkbox" id="p37"><label for="p37">Verify loan amount</label></div>
+        <div class="item"><input type="checkbox" id="p38"><label for="p38">Verify loan type</label></div>
+        <div class="item"><input type="checkbox" id="p39"><label for="p39">Verify lender mortgagee information</label></div>
+        <div class="item"><input type="checkbox" id="p40"><label for="p40">Confirm lender-required endorsements / policy requirements</label></div>
+        <div class="item"><input type="checkbox" id="p41"><label for="p41">Prepare lender title package</label></div>
+        <div class="item"><input type="checkbox" id="p42"><label for="p42">Send Title Commitment</label></div>
+        <div class="item"><input type="checkbox" id="p43"><label for="p43">Send CPL</label></div>
+        <div class="item"><input type="checkbox" id="p44"><label for="p44">Send preliminary CD if required</label></div>
+        <div class="item"><input type="checkbox" id="p45"><label for="p45">Send wire instructions</label></div>
+        <div class="item"><input type="checkbox" id="p46"><label for="p46">Send attorney E&O</label></div>
+        <div class="item"><input type="checkbox" id="p47"><label for="p47">Follow up on lender requirements</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Before Closing</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="p48"><label for="p48">Confirm closing appointment</label></div>
+        <div class="item"><input type="checkbox" id="p49"><label for="p49">Confirm all required documents have been received</label></div>
+        <div class="item"><input type="checkbox" id="p50"><label for="p50">Confirm title is clear or approved for closing</label></div>
+        <div class="item"><input type="checkbox" id="p51"><label for="p51">Confirm payoffs remain valid through expected receipt of funds</label></div>
+        <div class="item"><input type="checkbox" id="p52"><label for="p52">Confirm HOA information is current</label></div>
+        <div class="item"><input type="checkbox" id="p53"><label for="p53">Confirm third-party invoices</label></div>
+        <div class="item"><input type="checkbox" id="p54"><label for="p54">Confirm commissions / PAC / broker compensation</label></div>
+        <div class="item"><input type="checkbox" id="p55"><label for="p55">Confirm taxes and prorations</label></div>
+        <div class="item"><input type="checkbox" id="p56"><label for="p56">Confirm homeowner's insurance if applicable</label></div>
+        <div class="item"><input type="checkbox" id="p57"><label for="p57">Prepare deed and other required legal documents</label></div>
+        <div class="item"><input type="checkbox" id="p58"><label for="p58">Balance preliminary figures with lender</label></div>
+        <div class="item"><input type="checkbox" id="p59"><label for="p59">Review names for consistency across title, loan documents, and IDs</label></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="phase-header">
+      <h2>Post-Closing</h2>
+      <p>Review → Return Package → Mail Checks → Record → Deliver → Retain</p>
+    </div>
+
+    <div class="section">
+      <h3>Executed Package Review</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="o1"><label for="o1">Confirm all required documents were signed</label></div>
+        <div class="item"><input type="checkbox" id="o2"><label for="o2">Confirm signatures, dates, initials, and notary sections are complete</label></div>
+        <div class="item"><input type="checkbox" id="o3"><label for="o3">Review lender closing instructions against the completed package</label></div>
+        <div class="item"><input type="checkbox" id="o4"><label for="o4">Confirm all lender closing / funding conditions have been satisfied</label></div>
+        <div class="item"><input type="checkbox" id="o5"><label for="o5">Confirm lender funding authorization was received before disbursement</label></div>
+        <div class="item"><input type="checkbox" id="o6"><label for="o6">Save lender funding approval / authorization in the file</label></div>
+        <div class="item"><input type="checkbox" id="o7"><label for="o7">Confirm all required supporting documents are included in the lender package</label></div>
+        <div class="item"><input type="checkbox" id="o8"><label for="o8">Copy / scan the complete executed closing package</label></div>
+        <div class="item"><input type="checkbox" id="o9"><label for="o9">Retain a complete copy of the executed package for the firm's records</label></div>
+        <div class="item"><input type="checkbox" id="o10"><label for="o10">Flag and correct / escalate any missing or incorrect item before the package leaves the office</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Disbursement Review & Checks</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="o11"><label for="o11">Review the final ledger / disbursement against the closing file</label></div>
+        <div class="item"><input type="checkbox" id="o12"><label for="o12">Confirm incoming funds match receipts / wire confirmations</label></div>
+        <div class="item"><input type="checkbox" id="o13"><label for="o13">Confirm outgoing wires match the approved amounts and verified wire instructions</label></div>
+        <div class="item"><input type="checkbox" id="o14"><label for="o14">Confirm wire instructions were verbally verified according to company procedure</label></div>
+        <div class="item"><input type="checkbox" id="o15"><label for="o15">Confirm all required disbursements shown on the settlement statement / CD were completed</label></div>
+        <div class="item"><input type="checkbox" id="o16"><label for="o16">Confirm mortgage payoff(s) were sent by wire or overnight check as required</label></div>
+        <div class="item"><input type="checkbox" id="o17"><label for="o17">Mail physical disbursement checks by the required delivery method</label></div>
+        <div class="item"><input type="checkbox" id="o18"><label for="o18">Include a copy of the applicable invoice, statement, HOA letter, or other payment support with mailed checks</label></div>
+        <div class="item"><input type="checkbox" id="o19"><label for="o19">Confirm checks include identifying information needed to apply payment correctly</label></div>
+        <div class="item"><input type="checkbox" id="o20"><label for="o20">Confirm payoff, HOA, tax, insurance, and other good-through dates cover expected receipt of funds</label></div>
+        <div class="item"><input type="checkbox" id="o21"><label for="o21">Flag any discrepancy in amounts, payees, invoices, or disbursements immediately</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Lender Package Return</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="o22"><label for="o22">Read lender instructions for the required return method</label></div>
+        <div class="item"><input type="checkbox" id="o23"><label for="o23">Read lender instructions for the package return deadline</label></div>
+        <div class="item"><input type="checkbox" id="o24"><label for="o24">Confirm the lender return address / portal / email destination from the lender instructions</label></div>
+        <div class="item"><input type="checkbox" id="o25"><label for="o25">Return the executed package by lender portal, email, or overnight delivery as instructed</label></div>
+        <div class="item"><input type="checkbox" id="o26"><label for="o26">Do not send the lender package by regular U.S. mail</label></div>
+        <div class="item"><input type="checkbox" id="o27"><label for="o27">Identify the original signed Note in the executed loan package</label></div>
+        <div class="item"><input type="checkbox" id="o28"><label for="o28">Overnight the original Note to the lender when required, even if the rest of the package is returned electronically</label></div>
+        <div class="item"><input type="checkbox" id="o29"><label for="o29">Save portal upload confirmation, email confirmation, FedEx / UPS air bill, and tracking information as applicable</label></div>
+        <div class="item"><input type="checkbox" id="o30"><label for="o30">If the return deadline may be missed, notify the lender promptly and provide expected delivery / tracking information</label></div>
+        <div class="item"><input type="checkbox" id="o31"><label for="o31">Check lender instructions for any late-return charges or other consequences</label></div>
+        <div class="item"><input type="checkbox" id="o32"><label for="o32">Respond to lender post-closing requests</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Recording</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="o33"><label for="o33">Identify every document that must be recorded</label></div>
+        <div class="item"><input type="checkbox" id="o34"><label for="o34">Submit the conveyance / warranty deed for recording first</label></div>
+        <div class="item"><input type="checkbox" id="o35"><label for="o35">Submit the security deed / mortgage / deed of trust after the conveyance deed</label></div>
+        <div class="item"><input type="checkbox" id="o36"><label for="o36">Submit Power of Attorney if recordable / required</label></div>
+        <div class="item"><input type="checkbox" id="o37"><label for="o37">Submit death certificate or other required recordable documents when applicable</label></div>
+        <div class="item"><input type="checkbox" id="o38"><label for="o38">Confirm e-recording platform / service fees are accounted for according to firm procedure</label></div>
+        <div class="item"><input type="checkbox" id="o39"><label for="o39">Monitor recording until documents are accepted</label></div>
+        <div class="item"><input type="checkbox" id="o40"><label for="o40">Correct and resubmit any document rejected for a clerical or recording issue according to procedure</label></div>
+        <div class="item"><input type="checkbox" id="o41"><label for="o41">Confirm recording date, time, and book / page or instrument reference</label></div>
+        <div class="item"><input type="checkbox" id="o42"><label for="o42">Save a copy of every recorded document to the file</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Title Policies & Final Delivery</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="o43"><label for="o43">Prepare Owner's Title Policy</label></div>
+        <div class="item"><input type="checkbox" id="o44"><label for="o44">Prepare Lender's Title Policy</label></div>
+        <div class="item"><input type="checkbox" id="o45"><label for="o45">Verify names, legal description, loan amount, and policy information</label></div>
+        <div class="item"><input type="checkbox" id="o46"><label for="o46">Issue final policies</label></div>
+        <div class="item"><input type="checkbox" id="o47"><label for="o47">Send the recorded security instrument and Lender's Policy to the lender</label></div>
+        <div class="item"><input type="checkbox" id="o48"><label for="o48">Send the recorded conveyance / warranty deed and Owner's Policy to the buyer</label></div>
+        <div class="item"><input type="checkbox" id="o49"><label for="o49">Retain copies of the recorded documents and final policies in the file</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Escrow Follow-Up — If Applicable</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="o50"><label for="o50">Confirm lender approval for the escrow when lender approval is required</label></div>
+        <div class="item"><input type="checkbox" id="o51"><label for="o51">Confirm the signed escrow agreement states the amount, purpose, conditions, and deadline</label></div>
+        <div class="item"><input type="checkbox" id="o52"><label for="o52">Track required evidence that the escrow condition was completed</label></div>
+        <div class="item"><input type="checkbox" id="o53"><label for="o53">Do not release escrowed funds until the attorney / authorized party confirms the agreement conditions have been satisfied</label></div>
+        <div class="item"><input type="checkbox" id="o54"><label for="o54">Document any approved extension or amendment to the escrow arrangement</label></div>
+        <div class="item"><input type="checkbox" id="o55"><label for="o55">Save final escrow release documentation in the file</label></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Final File Review & Retention</h3>
+      <div class="section-progress">
+        <div class="section-progress-row">
+          <span>Progress</span>
+          <span class="section-progress-text">0%</span>
+        </div>
+        <div class="progress"><div class="section-progress-bar"></div></div>
+      </div>
+      <div class="checklist">
+        <div class="item"><input type="checkbox" id="o56"><label for="o56">Confirm all checks / wires / disbursements were completed</label></div>
+        <div class="item"><input type="checkbox" id="o57"><label for="o57">Confirm lender package was returned and proof of return was saved</label></div>
+        <div class="item"><input type="checkbox" id="o58"><label for="o58">Confirm all required recording was completed</label></div>
+        <div class="item"><input type="checkbox" id="o59"><label for="o59">Confirm final title policies were issued and delivered</label></div>
+        <div class="item"><input type="checkbox" id="o60"><label for="o60">Retain the complete executed package, funding approval, recorded documents, and relevant communications</label></div>
+        <div class="item"><input type="checkbox" id="o61"><label for="o61">Respond to later requests from lenders, attorneys, auditors, buyers, sellers, or future closing firms as appropriate</label></div>
+        <div class="item"><input type="checkbox" id="o62"><label for="o62">Store / archive final documents according to company procedure</label></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>Training reminder:</strong> This checklist is a learning/reference tool. Follow Unified Title & Escrow procedures, attorney instructions, lender requirements, and the actual closing file when performing real work.
+  </div>
+
+  <footer>
+    Checklist progress is saved automatically in this browser.
+  </footer>
+</main>
+
+<script>
+const boxes = [...document.querySelectorAll('input[type="checkbox"]')];
+const KEY = 'unified-title-pre-post-checklist-v2';
+
+function save(){
+  const data = {};
+  boxes.forEach(b => data[b.id] = b.checked);
+  localStorage.setItem(KEY, JSON.stringify(data));
+  updateProgress();
+}
+function load(){
+  try{
+    const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+    boxes.forEach(b => { if (b.id in data) b.checked = !!data[b.id]; });
+  }catch(e){}
+  updateProgress();
+}
+function updateProgress(){
+  document.querySelectorAll('.section').forEach(section => {
+    const sectionBoxes = [...section.querySelectorAll('input[type="checkbox"]')];
+    if (!sectionBoxes.length) return;
+
+    const done = sectionBoxes.filter(b => b.checked).length;
+    const total = sectionBoxes.length;
+    const pct = Math.round(done / total * 100);
+
+    const text = section.querySelector('.section-progress-text');
+    const bar = section.querySelector('.section-progress-bar');
+
+    if (text) text.textContent = `${pct}% (${done}/${total})`;
+    if (bar) bar.style.width = pct + '%';
+  });
+}
+boxes.forEach(b => b.addEventListener('change', save));
+
+document.getElementById('checkAll').addEventListener('click', ()=>{
+  boxes.forEach(b => b.checked = true);
+  save();
+});
+document.getElementById('clearAll').addEventListener('click', ()=>{
+  if(confirm('Clear every checked item?')){
+    boxes.forEach(b => b.checked = false);
+    save();
+  }
+});
+
+load();
+</script>
+</body>
+</html>
